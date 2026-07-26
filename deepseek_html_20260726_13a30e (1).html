@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Детективное агентство «Правильный суффикс»</title>
+    <style>
+        /* -------- RESET & BASE -------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', 'Chalkboard SE', cursive, sans-serif;
+            background: #f7efe2;
+            background-image: radial-gradient(circle at 10% 20%, #fff3e0 0%, #f7efe2 80%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .page {
+            max-width: 1100px;
+            width: 100%;
+            background: #fffcf7;
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 6px 12px rgba(0, 0, 0, 0.05);
+            padding: 32px 36px 40px;
+            border: 4px solid #f5d7b3;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .page::before {
+            content: '🔍';
+            position: absolute;
+            top: -18px;
+            left: 40px;
+            font-size: 48px;
+            transform: rotate(-12deg);
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+        .page::after {
+            content: '🕵️';
+            position: absolute;
+            top: -18px;
+            right: 40px;
+            font-size: 48px;
+            transform: rotate(8deg);
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        /* -------- HEADER -------- */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 4px dashed #e6c9a8;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #4a2e1b;
+            letter-spacing: 1px;
+            text-shadow: 4px 4px 0 #f5d7b3, 6px 6px 0 rgba(0, 0, 0, 0.05);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .header h1 span {
+            display: inline-block;
+            background: #f5d7b3;
+            padding: 0 18px;
+            border-radius: 40px;
+            transform: rotate(-1deg);
+        }
+
+        .header .sub {
+            font-size: 18px;
+            color: #6b4f34;
+            margin-top: 4px;
+        }
+        .header .sub strong {
+            background: #ffe3c0;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        /* -------- INSTRUCTION -------- */
+        .instruction {
+            background: #fcf3e8;
+            border-radius: 28px;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+            border-left: 8px solid #dbaa7a;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            font-size: 16px;
+            line-height: 1.6;
+            color: #3d2c1c;
+        }
+        .instruction strong {
+            color: #7a4d28;
+        }
+
+        /* -------- STUDENT INFO -------- */
+        .student-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px 40px;
+            background: #faf1e6;
+            border-radius: 24px;
+            padding: 14px 24px;
+            margin-bottom: 28px;
+            border: 2px solid #ecd5bd;
+        }
+        .student-info .field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #4a2e1b;
+            flex-wrap: wrap;
+        }
+        .student-info .field input {
+            border: 2px solid #d6b89a;
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #fffcf7;
+            outline: none;
+            transition: 0.2s;
+            flex: 1;
+            min-width: 140px;
+        }
+        .student-info .field input:focus {
+            border-color: #b5835a;
+            box-shadow: 0 0 0 4px rgba(181, 131, 90, 0.15);
+        }
+
+        /* -------- BLOCK TITLE -------- */
+        .block-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4a2e1b;
+            margin: 32px 0 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .block-title .badge {
+            background: #dbaa7a;
+            color: #fff;
+            font-size: 16px;
+            padding: 2px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .block-title .emoji-big {
+            font-size: 32px;
+            line-height: 1;
+        }
+
+        /* -------- BLOCK 1: TEST -------- */
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 32px;
+            background: #fcf7f0;
+            border-radius: 28px;
+            padding: 20px 24px;
+            border: 2px solid #ecd5bd;
+        }
+        @media (max-width: 700px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .question {
+            padding: 10px 0 8px 0;
+            border-bottom: 1px dashed #e6d3c0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .question:last-child {
+            border-bottom: none;
+        }
+        .question .q-text {
+            font-weight: 600;
+            color: #3d2c1c;
+            margin-bottom: 4px;
+        }
+        .question .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px 16px;
+            padding-left: 6px;
+            font-size: 15px;
+        }
+        .question .options label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 20px;
+            transition: background 0.15s;
+        }
+        .question .options label:hover {
+            background: #f5e8db;
+        }
+        .question .options input[type="radio"] {
+            accent-color: #b5835a;
+            width: 16px;
+            height: 16px;
+            margin-right: 2px;
+            cursor: pointer;
+        }
+        .question .answer-feedback {
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 2px;
+            min-height: 20px;
+        }
+        .question .answer-feedback.correct {
+            color: #2a7a4a;
+        }
+        .question .answer-feedback.wrong {
+            color: #b13e3e;
+        }
+
+        /* -------- BLOCK 2: FILL IN BLANKS -------- */
+        .text-block {
+            background: #fcf7f0;
+            border-radius: 28px;
+            padding: 22px 28px;
+            border: 2px solid #ecd5bd;
+            font-size: 17px;
+            line-height: 2;
+            color: #3d2c1c;
+        }
+        .text-block p {
+            margin: 0;
+        }
+        .text-block .blank {
+            display: inline-block;
+            min-width: 70px;
+            border-bottom: 3px solid #dbaa7a;
+            margin: 0 2px;
+            padding: 0 4px;
+            background: #fffcf7;
+            border-radius: 4px 4px 0 0;
+            transition: 0.15s;
+        }
+        .text-block .blank select {
+            font-family: inherit;
+            font-size: 16px;
+            padding: 2px 6px;
+            border: none;
+            background: transparent;
+            outline: none;
+            cursor: pointer;
+            width: 100%;
+            min-width: 70px;
+            font-weight: 600;
+            color: #4a2e1b;
+        }
+        .text-block .blank select:focus {
+            background: #f5e8db;
+            border-radius: 12px;
+        }
+        .text-block .blank-feedback {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+        .text-block .blank-feedback.correct {
+            color: #2a7a4a;
+        }
+        .text-block .blank-feedback.wrong {
+            color: #b13e3e;
+        }
+
+        .text-block .highlight-suffix {
+            font-weight: 700;
+            color: #7a4d28;
+            background: #f5e8db;
+            padding: 0 6px;
+            border-radius: 12px;
+        }
+
+        /* -------- BLOCK 3: SORTING -------- */
+        .sort-container {
+            background: #fcf7f0;
+            border-radius: 28px;
+            padding: 20px 24px 24px;
+            border: 2px solid #ecd5bd;
+        }
+
+        .sort-wordbank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 16px 12px;
+            background: #f5ede4;
+            border-radius: 40px;
+            margin-bottom: 24px;
+            min-height: 70px;
+            border: 2px dashed #d6b89a;
+        }
+        .sort-wordbank .word-item {
+            background: #fffcf7;
+            border: 2px solid #d6b89a;
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #3d2c1c;
+            cursor: grab;
+            user-select: none;
+            transition: 0.15s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            touch-action: none;
+            position: relative;
+        }
+        .sort-wordbank .word-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+            border-color: #b5835a;
+        }
+        .sort-wordbank .word-item:active {
+            cursor: grabbing;
+            transform: scale(0.96);
+        }
+        .sort-wordbank .word-item.dragging {
+            opacity: 0.4;
+            transform: scale(0.92);
+        }
+
+        .sort-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 800px) {
+            .sort-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sort-col {
+            background: #f5ede4;
+            border-radius: 24px;
+            padding: 12px 12px 16px;
+            border: 3px dashed #d6b89a;
+            min-height: 180px;
+            transition: 0.2s;
+        }
+        .sort-col.drag-over {
+            border-color: #b5835a;
+            background: #f5e8db;
+            box-shadow: inset 0 0 0 4px rgba(181, 131, 90, 0.15);
+        }
+        .sort-col .col-header {
+            font-weight: 700;
+            font-size: 17px;
+            color: #4a2e1b;
+            text-align: center;
+            padding: 6px 0 10px;
+            border-bottom: 2px solid #d6b89a;
+            margin-bottom: 10px;
+        }
+        .sort-col .col-header small {
+            font-weight: 400;
+            font-size: 13px;
+            color: #7a5f44;
+            display: block;
+            margin-top: 2px;
+        }
+        .sort-col .col-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            min-height: 60px;
+            padding: 4px 2px;
+        }
+        .sort-col .col-items .word-item {
+            background: #fffcf7;
+            border: 2px solid #b5835a;
+            border-radius: 30px;
+            padding: 4px 16px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #3d2c1c;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.15s;
+            touch-action: none;
+        }
+        .sort-col .col-items .word-item:hover {
+            transform: scale(1.03);
+            background: #f5e8db;
+        }
+        .sort-col .col-items .word-item:active {
+            transform: scale(0.94);
+        }
+        .sort-col .col-items .word-item.return-hint {
+            opacity: 0.7;
+            font-size: 13px;
+            font-weight: 400;
+            color: #7a5f44;
+            border-style: dotted;
+            border-color: #b5835a;
+            background: transparent;
+            cursor: default;
+        }
+        .sort-col .col-items .word-item.return-hint:hover {
+            transform: none;
+            background: transparent;
+        }
+
+        /* -------- BUTTONS & RESULTS -------- */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+            justify-content: center;
+            margin: 32px 0 12px;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 12px 36px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 0.3px;
+        }
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary {
+            background: #dbaa7a;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #cc9866;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+        }
+        .btn-primary:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+        }
+        .btn-reset {
+            background: #e6d3c0;
+            color: #4a2e1b;
+        }
+        .btn-reset:hover {
+            background: #dcc6b0;
+            transform: translateY(-2px);
+        }
+        .btn-reset:active {
+            transform: translateY(3px);
+        }
+        .btn-success {
+            background: #6fa87a;
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #5e9669;
+            transform: translateY(-2px);
+        }
+
+        .result-area {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #4a2e1b;
+            padding: 16px 20px;
+            border-radius: 40px;
+            background: #f5ede4;
+            border: 2px solid #ecd5bd;
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .result-area .score {
+            font-size: 28px;
+            color: #7a4d28;
+        }
+        .result-area .message {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .result-area .message.success {
+            color: #2a7a4a;
+        }
+        .result-area .message.fail {
+            color: #b13e3e;
+        }
+        .result-area .message .big-emoji {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* -------- SUCCESS MODAL OVERLAY -------- */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .success-overlay.active {
+            display: flex;
+        }
+        .success-card {
+            background: #fffcf7;
+            border-radius: 56px;
+            padding: 48px 52px 40px;
+            max-width: 540px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            border: 4px solid #f5d7b3;
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popIn {
+            0% {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .success-card .big {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .success-card h2 {
+            font-size: 32px;
+            color: #4a2e1b;
+            margin-bottom: 8px;
+        }
+        .success-card p {
+            font-size: 18px;
+            color: #6b4f34;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .success-card .btn {
+            font-size: 18px;
+            padding: 10px 32px;
+        }
+
+        /* -------- RESPONSIVE TWEAKS -------- */
+        @media (max-width: 600px) {
+            .page {
+                padding: 20px 16px 28px;
+                border-radius: 32px;
+            }
+            .page::before,
+            .page::after {
+                font-size: 32px;
+                top: -12px;
+            }
+            .page::before {
+                left: 16px;
+            }
+            .page::after {
+                right: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .header .sub {
+                font-size: 15px;
+            }
+            .instruction {
+                font-size: 14px;
+                padding: 12px 16px;
+            }
+            .student-info {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 16px;
+            }
+            .student-info .field {
+                font-size: 15px;
+            }
+            .test-grid {
+                padding: 12px 14px;
+            }
+            .question {
+                font-size: 14px;
+            }
+            .text-block {
+                font-size: 15px;
+                padding: 16px 16px;
+            }
+            .text-block .blank select {
+                font-size: 14px;
+                min-width: 56px;
+            }
+            .sort-container {
+                padding: 12px 12px 16px;
+            }
+            .sort-wordbank .word-item {
+                font-size: 14px;
+                padding: 4px 14px;
+            }
+            .sort-col .col-items .word-item {
+                font-size: 13px;
+                padding: 3px 12px;
+            }
+            .btn {
+                font-size: 17px;
+                padding: 10px 24px;
+            }
+            .block-title {
+                font-size: 20px;
+            }
+            .result-area {
+                font-size: 17px;
+                padding: 12px 16px;
+            }
+            .result-area .score {
+                font-size: 22px;
+            }
+            .success-card {
+                padding: 32px 24px 28px;
+            }
+            .success-card .big {
+                font-size: 56px;
+            }
+            .success-card h2 {
+                font-size: 26px;
+            }
+        }
+
+        @media print {
+            .btn,
+            .success-overlay {
+                display: none !important;
+            }
+            .page {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .sort-col .col-items .word-item {
+                border: 1px solid #999;
+            }
+            .sort-wordbank .word-item {
+                border: 1px solid #999;
+            }
+            .text-block .blank select {
+                border: 1px solid #999;
+                background: #f9f9f9;
+            }
+            .student-info .field input {
+                border: 1px solid #999;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page" id="app">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>🕵️ <span>ДЕТЕКТИВНОЕ АГЕНТСТВО «ПРАВИЛЬНЫЙ СУФФИКС»</span></h1>
+            <div class="sub"><strong>Рабочий лист по русскому языку, 11 класс</strong><br />Тема: Правописание суффиксов существительных</div>
+        </div>
+
+        <!-- ===== INSTRUCTION ===== -->
+        <div class="instruction">
+            📘 <strong>Инструкция для ученика:</strong> Внимательно прочитайте задания. Вспомните основные правила правописания суффиксов существительных (-чик/-щик, -ек/-ик, -ец/-иц, -инк/-енк, -ечк/-ичк- и др.).<br />
+            Выполняйте задания последовательно. Время выполнения — 45 минут. Ответы записывайте в отведённые поля.
+        </div>
+
+        <!-- ===== STUDENT INFO ===== -->
+        <div class="student-info">
+            <div class="field">
+                <label for="fio">📝 ФИО ученика:</label>
+                <input type="text" id="fio" placeholder="Введите имя и фамилию" />
+            </div>
+            <div class="field">
+                <label for="date">📅 Дата:</label>
+                <input type="text" id="date" placeholder="ДД.ММ.2026" />
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BLOCK 1 — ТЕСТ -->
+        <!-- ============================================================ -->
+        <div class="block-title">
+            <span class="emoji-big">🧩</span> Блок 1. Тест
+            <span class="badge">10 вопросов</span>
+            <span style="font-size:16px;font-weight:400;color:#7a5f44;margin-left:auto;">выберите один вариант</span>
+        </div>
+
+        <div class="test-grid" id="testGrid">
+            <!-- Вопросы будут вставлены JS -->
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BLOCK 2 — ТЕКСТ -->
+        <!-- ============================================================ -->
+        <div class="block-title" style="margin-top:40px;">
+            <span class="emoji-big">📖</span> Блок 2. Работа с текстом
+            <span class="badge">вставьте суффиксы</span>
+        </div>
+
+        <div class="text-block" id="textBlock">
+            <p>
+                «Правописание суффиксов существительных зависит от нескольких факторов. Для выбора суффикса
+                <span class="blank" data-blank="1"><select id="b1"><option value="">...</option></select></span>
+                или
+                <span class="blank" data-blank="2"><select id="b2"><option value="">...</option></select></span>
+                нужно смотреть на последнюю букву основы: перед
+                <span class="blank" data-blank="3"><select id="b3"><option value="">...</option></select></span>
+                пишутся буквы Д, Т, З, С, Ж. В суффиксах
+                <span class="blank" data-blank="4"><select id="b4"><option value="">...</option></select></span>
+                и
+                <span class="blank" data-blank="5"><select id="b5"><option value="">...</option></select></span>
+                проверяют служит беглая гласная. Суффикс
+                <span class="blank" data-blank="6"><select id="b6"><option value="">...</option></select></span>
+                пишется в словах мужского рода, а
+                <span class="blank" data-blank="7"><select id="b7"><option value="">...</option></select></span>
+                — в женском и среднем. В суффиксах
+                <span class="blank" data-blank="8"><select id="b8"><option value="">...</option></select></span>
+                после шипящих под ударением пишется О, без ударения — Е. Помните также о различии суффиксов
+                <span class="blank" data-blank="9"><select id="b9"><option value="">...</option></select></span>
+                (от слов на -ИН-а) и
+                <span class="blank" data-blank="10"><select id="b10"><option value="">...</option></select></span>
+                (от слов на -ЕНК-и и -ЕК-и)».
+            </p>
+
+            <div style="margin-top:14px;font-size:15px;color:#6b4f34;background:#f5ede4;border-radius:20px;padding:8px 16px;display:inline-block;">
+                📌 Список слов для вставки (в начальной форме): ЕНИЕ, ЧИК, ЩИК, ИК, ЕК, ЕЦ, ИЦ, ОНЫК, ИНК, ЕНК.
+            </div>
+            <div id="textFeedback" style="margin-top:12px;font-size:15px;font-weight:600;min-height:24px;"></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BLOCK 3 — СОРТИРОВКА -->
+        <!-- ============================================================ -->
+        <div class="block-title" style="margin-top:40px;">
+            <span class="emoji-big">📦</span> Блок 3. Сортировка
+            <span class="badge">15 слов</span>
+        </div>
+
+        <div class="sort-container" id="sortContainer">
+            <div style="font-size:15px;color:#6b4f34;text-align:center;margin-bottom:12px;">
+                🖱️ Перетащите слова в нужную группу (или кликните на слово, затем кликните на группу).<br />
+                Чтобы вернуть слово в общий список — кликните на него в группе.
+            </div>
+
+            <!-- Word Bank -->
+            <div class="sort-wordbank" id="wordBank"></div>
+
+            <!-- Columns -->
+            <div class="sort-columns" id="sortColumns">
+                <div class="sort-col" data-group="A">
+                    <div class="col-header">Группа А <small>суффиксы -ЧИК / -ЩИК</small></div>
+                    <div class="col-items" id="colA"></div>
+                </div>
+                <div class="sort-col" data-group="B">
+                    <div class="col-header">Группа Б <small>суффиксы -ЕК / -ИК</small></div>
+                    <div class="col-items" id="colB"></div>
+                </div>
+                <div class="sort-col" data-group="C">
+                    <div class="col-header">Группа В <small>суффиксы -ЕЦ/-ИЦ и -ЕЧК/-ИЧК</small></div>
+                    <div class="col-items" id="colC"></div>
+                </div>
+            </div>
+            <div id="sortFeedback" style="margin-top:14px;font-size:15px;font-weight:600;min-height:24px;text-align:center;"></div>
+        </div>
+
+        <!-- ===== ACTIONS ===== -->
+        <div class="actions">
+            <button class="btn btn-primary" id="checkBtn">✅ Проверить ответы</button>
+            <button class="btn btn-reset" id="resetBtn">🔄 Сбросить всё</button>
+        </div>
+
+        <!-- ===== RESULT AREA ===== -->
+        <div class="result-area" id="resultArea">
+            <div class="score" id="scoreDisplay">—</div>
+            <div class="message" id="messageDisplay">Нажмите «Проверить ответы»</div>
+        </div>
+
+        <!-- ===== SUCCESS OVERLAY ===== -->
+        <div class="success-overlay" id="successOverlay">
+            <div class="success-card">
+                <span class="big">🎉</span>
+                <h2>Отлично!</h2>
+                <p>Вы успешно выполнили все задания!<br />Вы — настоящий детектив суффиксов! 🕵️‍♂️</p>
+                <button class="btn btn-success" id="successCloseBtn">✨ Супер!</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ================================================================
+            //  DATA
+            // ================================================================
+
+            // ---- Block 1: Test ----
+            const testData = [{
+                id: 1,
+                q: 'В каком слове пишется суффикс -ЧИК-?',
+                opts: ['Груз...ик', 'Смаз...ик', 'Барабан...ик', 'Перебеж...ик'],
+                correct: 0 // а
+            }, {
+                id: 2,
+                q: 'В каком слове пишется суффикс -ЩИК-?',
+                opts: ['Развед...ик', 'Камен...ик', 'Буфет...ик', 'Объезд...ик'],
+                correct: 1 // б
+            }, {
+                id: 3,
+                q: 'В каком слове пишется суффикс -ЕК- (проверяемый беглой гласной)?',
+                opts: ['Ключ...к', 'Зам...к', 'Сын...к', 'Шалаш...к'],
+                correct: 1 // б
+            }, {
+                id: 4,
+                q: 'В каком слове пишется суффикс -ИК-?',
+                opts: ['Кузнеч...к', 'Овраж...к', 'Калач...к', 'Горош...к'],
+                correct: 0 // а
+            }, {
+                id: 5,
+                q: 'В каком слове пишется суффикс -ЕЦ-?',
+                opts: ['Владел...ца', 'Пис...цо', 'Хлеб...ц', 'Муж...к'],
+                correct: 2 // в
+            }, {
+                id: 6,
+                q: 'В каком слове пишется суффикс -ИЦ-?',
+                opts: ['Красав...ц', 'Морожен...цо', 'Книж...ца', 'Брате...ц'],
+                correct: 2 // в
+            }, {
+                id: 7,
+                q: 'В каком слове пишется суффикс -ИНК-?',
+                opts: ['Горош...нка', 'Завал...нка', 'Жемчуж...нка', 'Солом...нка'],
+                correct: 0 // а
+            }, {
+                id: 8,
+                q: 'В каком слове пишется суффикс -ЕНК-?',
+                opts: ['Виш...нка', 'Сос...нка', 'Пес...нка', 'Бас...нка'],
+                correct: 0 // а
+            }, {
+                id: 9,
+                q: 'В каком слове пишется суффикс -ЕЧК-?',
+                opts: ['Луч...чек', 'Сем...чко', 'Ван...чка', 'Сит...чко'],
+                correct: 1 // б
+            }, {
+                id: 10,
+                q: 'В каком слове пишется суффикс -ИЧК-?',
+                opts: ['Врем...чко', 'Пугов...чка', 'Бул...чка', 'Книж...чка'],
+                correct: 1 // б
+            }];
+
+            // ---- Block 2: Fill blanks ----
+            // Correct answers for the 10 blanks (the suffix names as they appear in the list)
+            const blankAnswers = [
+                'ЧИК', // 1
+                'ЩИК', // 2
+                'ЧИК', // 3  (перед ЧИК пишутся Д,Т,З,С,Ж)
+                'ЕК', // 4
+                'ИК', // 5
+                'ЕЦ', // 6
+                'ИЦ', // 7
+                'ОНЫК', // 8  (суффиксы -ОНЫК после шипящих под ударением О)
+                'ИНК', // 9
+                'ЕНК' // 10
+            ];
+
+            // ---- Block 3: Sorting ----
+            const sortWords = [
+                'Замочек', 'Ножки', 'Грузчик', 'Платьице', 'Перебежчик',
+                'Домик', 'Стеклышко', 'Ключик', 'Барабанщик', 'Креслеце',
+                'Мечтательница', 'Зайчик', 'Объездчик', 'Платьишко', 'Пуговичка'
+            ];
+
+            // Correct group for each word (A, B, C)
+            const sortCorrect = {
+                'Замочек': 'B',
+                'Ножки': 'C',
+                'Грузчик': 'A',
+                'Платьице': 'C',
+                'Перебежчик': 'A',
+                'Домик': 'B',
+                'Стеклышко': 'C',
+                'Ключик': 'B',
+                'Барабанщик': 'A',
+                'Креслеце': 'C',
+                'Мечтательница': 'C',
+                'Зайчик': 'B',
+                'Объездчик': 'A',
+                'Платьишко': 'C',
+                'Пуговичка': 'C'
+            };
+
+            // ================================================================
+            //  STATE
+            // ================================================================
+
+            // For sorting: each word is either in the bank or in a group column.
+            // We'll store the current group for each word (null = bank).
+            const wordState = {};
+            sortWords.forEach(w => { wordState[w] = null; });
+
+            // Track which words are in which column for rendering
+            const colContents = { A: [], B: [], C: [] };
+
+            // ================================================================
+            //  RENDER: BLOCK 1 (Test)
+            // ================================================================
+
+            const testGrid = document.getElementById('testGrid');
+
+            function renderTest() {
+                testGrid.innerHTML = '';
+                testData.forEach((item, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'question';
+                    div.dataset.qidx = idx;
+                    const letters = ['а', 'б', 'в', 'г'];
+                    let optHtml = '';
+                    item.opts.forEach((opt, oi) => {
+                        const letter = letters[oi] || String.fromCharCode(97 + oi);
+                        optHtml += `
+                            <label>
+                                <input type="radio" name="q${idx}" value="${oi}" />
+                                ${letter}) ${opt}
+                            </label>
+                        `;
+                    });
+                    div.innerHTML = `
+                        <div class="q-text">${idx+1}. ${item.q}</div>
+                        <div class="options">${optHtml}</div>
+                        <div class="answer-feedback" id="fb${idx}"></div>
+                    `;
+                    testGrid.appendChild(div);
+                });
+            }
+            renderTest();
+
+            // ================================================================
+            //  RENDER: BLOCK 2 (Fill blanks)
+            // ================================================================
+
+            // Populate dropdowns with the word list
+            const blankOptions = ['ЕНИЕ', 'ЧИК', 'ЩИК', 'ИК', 'ЕК', 'ЕЦ', 'ИЦ', 'ОНЫК', 'ИНК', 'ЕНК'];
+            for (let i = 1; i <= 10; i++) {
+                const sel = document.getElementById('b' + i);
+                if (!sel) continue;
+                sel.innerHTML = '<option value="">...</option>';
+                blankOptions.forEach(val => {
+                    const opt = document.createElement('option');
+                    opt.value = val;
+                    opt.textContent = val;
+                    sel.appendChild(opt);
+                });
+            }
+
+            // ================================================================
+            //  RENDER: BLOCK 3 (Sorting)
+            // ================================================================
+
+            const wordBankEl = document.getElementById('wordBank');
+            const colA = document.getElementById('colA');
+            const colB = document.getElementById('colB');
+            const colC = document.getElementById('colC');
+
+            function renderSort() {
+                // Build bank
+                const bankWords = sortWords.filter(w => wordState[w] === null);
+                wordBankEl.innerHTML = '';
+                bankWords.forEach(w => {
+                    const el = document.createElement('span');
+                    el.className = 'word-item';
+                    el.textContent = w;
+                    el.draggable = true;
+                    el.dataset.word = w;
+                    el.dataset.source = 'bank';
+                    // Drag events
+                    el.addEventListener('dragstart', onDragStart);
+                    el.addEventListener('dragend', onDragEnd);
+                    // Touch events
+                    el.addEventListener('touchstart', onTouchStart, { passive: false });
+                    el.addEventListener('touchmove', onTouchMove, { passive: false });
+                    el.addEventListener('touchend', onTouchEnd, { passive: false });
+                    // Click as fallback: select word, then click column
+                    el.addEventListener('click', onWordClick);
+                    wordBankEl.appendChild(el);
+                });
+                if (bankWords.length === 0) {
+                    const hint = document.createElement('span');
+                    hint.className = 'word-item return-hint';
+                    hint.textContent = '✨ Все слова распределены';
+                    hint.style.fontWeight = '400';
+                    hint.style.color = '#7a5f44';
+                    hint.style.borderStyle = 'dotted';
+                    hint.style.background = 'transparent';
+                    wordBankEl.appendChild(hint);
+                }
+
+                // Render columns
+                renderColumn('A', colA);
+                renderColumn('B', colB);
+                renderColumn('C', colC);
+            }
+
+            function renderColumn(group, container) {
+                const words = sortWords.filter(w => wordState[w] === group);
+                container.innerHTML = '';
+                words.forEach(w => {
+                    const el = document.createElement('span');
+                    el.className = 'word-item';
+                    el.textContent = w;
+                    el.dataset.word = w;
+                    el.dataset.group = group;
+                    // Click to return to bank
+                    el.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        // Return to bank
+                        wordState[w] = null;
+                        renderSort();
+                        clearSortFeedback();
+                    });
+                    // Drag to move
+                    el.draggable = true;
+                    el.addEventListener('dragstart', onDragStart);
+                    el.addEventListener('dragend', onDragEnd);
+                    // Touch
+                    el.addEventListener('touchstart', onTouchStart, { passive: false });
+                    el.addEventListener('touchmove', onTouchMove, { passive: false });
+                    el.addEventListener('touchend', onTouchEnd, { passive: false });
+                    container.appendChild(el);
+                });
+                if (words.length === 0) {
+                    const empty = document.createElement('span');
+                    empty.className = 'word-item return-hint';
+                    empty.textContent = '⬇️ перетащите сюда';
+                    empty.style.fontWeight = '400';
+                    empty.style.color = '#b59a82';
+                    empty.style.borderStyle = 'dotted';
+                    empty.style.background = 'transparent';
+                    empty.style.cursor = 'default';
+                    container.appendChild(empty);
+                }
+            }
+
+            // ================================================================
+            //  SORTING: DRAG & DROP (HTML5)
+            // ================================================================
+
+            let draggedWord = null;
+            let dragSource = null; // 'bank' or group letter
+
+            function onDragStart(e) {
+                const el = e.target.closest('.word-item');
+                if (!el || el.classList.contains('return-hint')) return;
+                draggedWord = el.dataset.word;
+                dragSource = el.dataset.source || el.dataset.group || 'bank';
+                e.dataTransfer.setData('text/plain', draggedWord);
+                e.dataTransfer.effectAllowed = 'move';
+                el.classList.add('dragging');
+                // Highlight drop zones
+                document.querySelectorAll('.sort-col').forEach(col => col.classList.add('drag-over'));
+            }
+
+            function onDragEnd(e) {
+                const el = e.target.closest('.word-item');
+                if (el) el.classList.remove('dragging');
+                document.querySelectorAll('.sort-col').forEach(col => col.classList.remove('drag-over'));
+            }
+
+            // Drop zone setup
+            document.querySelectorAll('.sort-col').forEach(col => {
+                col.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                });
+                col.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('drag-over');
+                    const word = e.dataTransfer.getData('text/plain');
+                    if (!word || !sortWords.includes(word)) return;
+                    const group = this.dataset.group;
+                    // Move word to this group
+                    wordState[word] = group;
+                    renderSort();
+                    clearSortFeedback();
+                });
+                col.addEventListener('dragleave', function(e) {
+                    this.classList.remove('drag-over');
+                });
+            });
+
+            // ================================================================
+            //  SORTING: TOUCH SUPPORT
+            // ================================================================
+
+            let touchWord = null;
+            let touchEl = null;
+            let touchClone = null;
+            let touchStartX = 0,
+                touchStartY = 0;
+
+            function onTouchStart(e) {
+                const el = e.target.closest('.word-item');
+                if (!el || el.classList.contains('return-hint')) return;
+                const touch = e.touches[0];
+                touchWord = el.dataset.word;
+                touchEl = el;
+                touchStartX = touch.clientX;
+                touchStartY = touch.clientY;
+                // Create a visual clone
+                touchClone = el.cloneNode(true);
+                touchClone.style.position = 'fixed';
+                touchClone.style.pointerEvents = 'none';
+                touchClone.style.zIndex = '1000';
+                touchClone.style.opacity = '0.8';
+                touchClone.style.transform = 'scale(1.05) rotate(-2deg)';
+                touchClone.style.boxShadow = '0 12px 30px rgba(0,0,0,0.2)';
+                touchClone.style.width = el.offsetWidth + 'px';
+                document.body.appendChild(touchClone);
+                // Highlight drop zones
+                document.querySelectorAll('.sort-col').forEach(col => col.classList.add('drag-over'));
+                e.preventDefault();
+            }
+
+            function onTouchMove(e) {
+                if (!touchClone) return;
+                const touch = e.touches[0];
+                touchClone.style.left = (touch.clientX - touchClone.offsetWidth / 2) + 'px';
+                touchClone.style.top = (touch.clientY - 30) + 'px';
+                // Check which column we're over
+                const cols = document.querySelectorAll('.sort-col');
+                cols.forEach(col => {
+                    const rect = col.getBoundingClientRect();
+                    if (touch.clientX >= rect.left && touch.clientX <= rect.right &&
+                        touch.clientY >= rect.top && touch.clientY <= rect.bottom) {
+                        col.classList.add('drag-over');
+                    } else {
+                        col.classList.remove('drag-over');
+                    }
+                });
+                e.preventDefault();
+            }
+
+            function onTouchEnd(e) {
+                if (!touchClone) return;
+                // Remove clone
+                if (touchClone.parentNode) touchClone.parentNode.removeChild(touchClone);
+                touchClone = null;
+                document.querySelectorAll('.sort-col').forEach(col => col.classList.remove('drag-over'));
+
+                // Determine which column the touch ended over
+                const touch = e.changedTouches[0];
+                let targetGroup = null;
+                document.querySelectorAll('.sort-col').forEach(col => {
+                    const rect = col.getBoundingClientRect();
+                    if (touch.clientX >= rect.left && touch.clientX <= rect.right &&
+                        touch.clientY >= rect.top && touch.clientY <= rect.bottom) {
+                        targetGroup = col.dataset.group;
+                    }
+                });
+
+                if (targetGroup && touchWord && sortWords.includes(touchWord)) {
+                    wordState[touchWord] = targetGroup;
+                    renderSort();
+                    clearSortFeedback();
+                }
+                touchWord = null;
+                touchEl = null;
+                e.preventDefault();
+            }
+
+            // ================================================================
+            //  SORTING: CLICK FALLBACK (click word, then click column)
+            // ================================================================
+
+            let selectedWord = null;
+
+            function onWordClick(e) {
+                const el = e.target.closest('.word-item');
+                if (!el || el.classList.contains('return-hint')) return;
+                const word = el.dataset.word;
+                if (!word || !sortWords.includes(word)) return;
+                // If this word is already selected, deselect
+                if (selectedWord === word) {
+                    selectedWord = null;
+                    document.querySelectorAll('.word-item').forEach(el => el.style.outline = 'none');
+                    return;
+                }
+                selectedWord = word;
+                // Highlight all word items with this word
+                document.querySelectorAll('.word-item').forEach(el => {
+                    if (el.dataset.word === word) {
+                        el.style.outline = '4px solid #dbaa7a';
+                        el.style.outlineOffset = '2px';
+                    } else {
+                        el.style.outline = 'none';
+                    }
+                });
+            }
+
+            // Click on a column to place the selected word
+            document.querySelectorAll('.sort-col').forEach(col => {
+                col.addEventListener('click', function(e) {
+                    // Ignore if click was on a word item inside the column
+                    if (e.target.closest('.word-item')) return;
+                    if (!selectedWord) return;
+                    const group = this.dataset.group;
+                    if (sortWords.includes(selectedWord)) {
+                        wordState[selectedWord] = group;
+                        selectedWord = null;
+                        document.querySelectorAll('.word-item').forEach(el => el.style.outline = 'none');
+                        renderSort();
+                        clearSortFeedback();
+                    }
+                });
+            });
+
+            // Click on the word bank to deselect
+            wordBankEl.addEventListener('click', function(e) {
+                if (e.target === this || e.target.closest('.return-hint')) {
+                    selectedWord = null;
+                    document.querySelectorAll('.word-item').forEach(el => el.style.outline = 'none');
+                }
+            });
+
+            // ================================================================
+            //  CHECK ANSWERS
+            // ================================================================
+
+            let testResults = [];
+            let blankResults = [];
+            let sortResults = [];
+
+            document.getElementById('checkBtn').addEventListener('click', function() {
+                checkAll();
+            });
+
+            function checkAll() {
+                let totalCorrect = 0;
+                let totalPossible = 0;
+
+                // ---- Check Block 1 ----
+                let testCorrect = 0;
+                testData.forEach((item, idx) => {
+                    const fb = document.getElementById('fb' + idx);
+                    const radios = document.querySelectorAll(`input[name="q${idx}"]`);
+                    let selected = null;
+                    radios.forEach((r, i) => { if (r.checked) selected = i; });
+                    const isCorrect = (selected === item.correct);
+                    if (isCorrect) testCorrect++;
+                    if (selected !== null) totalPossible++;
+                    if (fb) {
+                        fb.textContent = isCorrect ? '✅ Верно' : (selected !== null ? '❌ Неверно' : '⏳ Не выбран');
+                        fb.className = 'answer-feedback ' + (isCorrect ? 'correct' : (selected !== null ? 'wrong' : ''));
+                    }
+                });
+                totalCorrect += testCorrect;
+
+                // ---- Check Block 2 ----
+                let blankCorrect = 0;
+                for (let i = 1; i <= 10; i++) {
+                    const sel = document.getElementById('b' + i);
+                    const val = sel ? sel.value : '';
+                    const isCorrect = (val === blankAnswers[i - 1]);
+                    if (isCorrect) blankCorrect++;
+                    if (val) totalPossible++;
+                    // Show inline feedback
+                    const blankSpan = document.querySelector(`.blank[data-blank="${i}"]`);
+                    if (blankSpan) {
+                        let fb = blankSpan.querySelector('.blank-feedback');
+                        if (!fb) {
+                            fb = document.createElement('span');
+                            fb.className = 'blank-feedback';
+                            blankSpan.appendChild(fb);
+                        }
+                        if (val) {
+                            fb.textContent = isCorrect ? ' ✅' : ' ❌';
+                            fb.className = 'blank-feedback ' + (isCorrect ? 'correct' : 'wrong');
+                        } else {
+                            fb.textContent = '';
+                            fb.className = 'blank-feedback';
+                        }
+                    }
+                }
+                totalCorrect += blankCorrect;
+
+                // ---- Check Block 3 ----
+                let sortCorrect = 0;
+                sortWords.forEach(w => {
+                    const assigned = wordState[w];
+                    const correct = sortCorrect[w];
+                    if (assigned === correct) sortCorrect++;
+                    if (assigned) totalPossible++;
+                });
+                totalCorrect += sortCorrect;
+
+                // ---- Display Results ----
+                const scoreEl = document.getElementById('scoreDisplay');
+                const msgEl = document.getElementById('messageDisplay');
+                const total = testData.length + 10 + sortWords.length;
+                scoreEl.textContent = `${totalCorrect} / ${total}`;
+
+                let allCorrect = (totalCorrect === total);
+                if (allCorrect) {
+                    msgEl.innerHTML = '<span class="big-emoji">🏆</span> Все задания выполнены верно! Вы — гений суффиксов! 🎉';
+                    msgEl.className = 'message success';
+                    // Show success overlay
+                    document.getElementById('successOverlay').classList.add('active');
+                } else {
+                    const pct = Math.round((totalCorrect / total) * 100);
+                    let emoji = pct >= 80 ? '😊' : pct >= 50 ? '🤔' : '📚';
+                    msgEl.innerHTML =
+                        `${emoji} Выполнено ${totalCorrect} из ${total} (${pct}%). ${pct >= 70 ? 'Хорошая работа! Продолжайте!' : 'Попробуйте ещё раз!'}`;
+                    msgEl.className = 'message fail';
+                }
+
+                // Show sort feedback
+                showSortFeedback();
+            }
+
+            // ================================================================
+            //  SORT FEEDBACK
+            // ================================================================
+
+            function showSortFeedback() {
+                let correct = 0;
+                let total = sortWords.length;
+                sortWords.forEach(w => {
+                    if (wordState[w] === sortCorrect[w]) correct++;
+                });
+                const fb = document.getElementById('sortFeedback');
+                if (correct === total) {
+                    fb.textContent = '✅ Все слова распределены верно!';
+                    fb.style.color = '#2a7a4a';
+                } else {
+                    fb.textContent = `📌 Правильно: ${correct} из ${total}. Попробуйте ещё раз.`;
+                    fb.style.color = '#b13e3e';
+                }
+            }
+
+            function clearSortFeedback() {
+                const fb = document.getElementById('sortFeedback');
+                fb.textContent = '';
+                fb.style.color = '';
+            }
+
+            // ================================================================
+            //  RESET
+            // ================================================================
+
+            document.getElementById('resetBtn').addEventListener('click', function() {
+                // Reset Block 1
+                document.querySelectorAll('.question input[type="radio"]').forEach(r => r.checked = false);
+                document.querySelectorAll('.answer-feedback').forEach(el => { el.textContent = '';
+                    el.className = 'answer-feedback'; });
+
+                // Reset Block 2
+                for (let i = 1; i <= 10; i++) {
+                    const sel = document.getElementById('b' + i);
+                    if (sel) sel.value = '';
+                    const blankSpan = document.querySelector(`.blank[data-blank="${i}"]`);
+                    if (blankSpan) {
+                        const fb = blankSpan.querySelector('.blank-feedback');
+                        if (fb) { fb.textContent = '';
+                            fb.className = 'blank-feedback'; }
+                    }
+                }
+
+                // Reset Block 3
+                sortWords.forEach(w => { wordState[w] = null; });
+                selectedWord = null;
+                document.querySelectorAll('.word-item').forEach(el => el.style.outline = 'none');
+                renderSort();
+                document.getElementById('sortFeedback').textContent = '';
+                document.getElementById('sortFeedback').style.color = '';
+
+                // Reset results
+                document.getElementById('scoreDisplay').textContent = '—';
+                document.getElementById('messageDisplay').textContent = 'Нажмите «Проверить ответы»';
+                document.getElementById('messageDisplay').className = 'message';
+
+                // Close success overlay if open
+                document.getElementById('successOverlay').classList.remove('active');
+            });
+
+            // ================================================================
+            //  SUCCESS OVERLAY CLOSE
+            // ================================================================
+
+            document.getElementById('successCloseBtn').addEventListener('click', function() {
+                document.getElementById('successOverlay').classList.remove('active');
+            });
+
+            document.getElementById('successOverlay').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+
+            // ================================================================
+            //  INIT
+            // ================================================================
+
+            // Initial render of sorting
+            renderSort();
+
+            // For the text block, we need to add feedback spans after render
+            document.querySelectorAll('.blank[data-blank]').forEach(el => {
+                const fb = document.createElement('span');
+                fb.className = 'blank-feedback';
+                el.appendChild(fb);
+            });
+
+            console.log('🔍 Детективное агентство «Правильный суффикс» загружено!');
+        })();
+    </script>
+
+</body>
+</html>
